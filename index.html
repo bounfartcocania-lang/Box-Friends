@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOX FRIENDS</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <!-- TÍTULO NO TOPO -->
+  <header class="topo-titulo">
+    <h1>BOX FRIENDS</h1>
+  </header>
+
+  <!-- PAINEL SUPERIOR COM AS 3 COLUNAS -->
+  <div class="painel-superior">
+
+    <!-- ESQUERDA: FOTO E NOME EDITÁVEL -->
+    <div class="coluna-esquerda">
+      <div class="caixa-foto" onclick="document.getElementById('uploadFoto').click()" title="Clique para mudar a foto">
+        <img id="imagemPerfil" src="" alt="" style="display: none;">
+        <span id="textoFoto">+ Foto</span>
+      </div>
+      <input type="file" id="uploadFoto" accept="image/*" style="display: none;" onchange="mudarFoto(event)">
+
+      <div class="caixa-nome" id="nomeUsuario" onclick="editarNome()" title="Clique para editar seu nome">
+        Seu Nome ✎
+      </div>
+    </div>
+
+    <!-- CENTRO: FEED LIMPO E ÁREA DE NAMORO (CADASTRO + CHAT WHATSAPP) -->
+    <div class="coluna-centro">
+      <div class="caixa-feed">
+        <div class="feed-cabecalho" onclick="alternarFeed()">
+          <strong>FEED</strong>
+        </div>
+        <div id="areaFeed" class="feed-corpo">
+          <div class="feed-input">
+            <input type="text" id="textoPost" placeholder="Escreva algo no feed...">
+            <button onclick="publicarFeed()">Postar</button>
+          </div>
+          <div id="listaFeed">
+            <div class="post-item">Bem-vindo ao BOX FRIENDS!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAIXA DE CADASTRO OBRIGATÓRIO PARA O CHAT -->
+      <div id="telaCadastro" class="caixa-chat" style="display: none;">
+        <div class="chat-topo">
+          <span>🔒 Cadastro para o Chat Namoro</span>
+          <button class="btn-fechar" onclick="fecharAreaNamoro()">X</button>
+        </div>
+        <p class="aviso-cadastro">Cadastre-se para liberar o chat estilo WhatsApp:</p>
+        <div class="form-cadastro">
+          <input type="text" id="cadNome" placeholder="Seu nome completo">
+          <input type="text" id="cadContato" placeholder="Seu telefone ou e-mail">
+          <input type="password" id="cadSenha" placeholder="Crie uma senha">
+          <button class="btn-cadastrar" onclick="realizarCadastro()">Cadastrar e Entrar no Chat</button>
+        </div>
+      </div>
+
+      <!-- CHAT ESTILO WHATSAPP (LIBERADO APÓS CADASTRO) -->
+      <div id="chatNamoro" class="caixa-chat whatsapp-box" style="display: none;">
+        <div class="chat-topo whatsapp-topo">
+          <span id="tituloChatUsuario">💬 Chat Namoro</span>
+          <button class="btn-fechar" onclick="fecharAreaNamoro()">X</button>
+        </div>
+        <div id="mensagensChat" class="chat-mensagens whatsapp-fundo">
+          <div class="msg-recebida">Olá! Bem-vindo ao chat privado ❤️</div>
+        </div>
+        <div class="chat-envio">
+          <input type="text" id="textoChat" placeholder="Mensagem..." onkeypress="enviarComEnter(event)">
+          <button onclick="enviarMensagem()">➤</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIREITA: PLAYER DE MÚSICA DO YOUTUBE -->
+    <div class="coluna-direita">
+      <div class="caixa-musica">
+        <p class="titulo-musica">🎵 Música YouTube</p>
+        <div class="youtube-input">
+          <input type="text" id="linkYoutube" placeholder="Cole o link do YouTube...">
+          <button onclick="carregarYoutube()">Abrir</button>
+        </div>
+        <div id="playerYoutubeContainer" class="video-box" style="display: none;">
+          <iframe id="iframeYoutube" width="100%" height="115" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ESPAÇO CENTRAL LIVRE PARA O CUBO INTEIRO NO MEIO -->
+  <div class="espaco-fundo-livre"></div>
+
+  <!-- RODAPÉ COM AS DUAS TAGS: NAMORO E AMIZADE -->
+  <footer class="rodape-tags">
+    <button class="tag-btn tag-namoro" onclick="clicarNamoro()">NAMORO ♡</button>
+    <span class="ou-texto">ou</span>
+    <button class="tag-btn tag-amizade" onclick="clicarAmizade()">AMIZADE ♡</button>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 15px;
+  color: #ffffff;
+
+  /* CUBO TODO CENTRALIZADO NO MEIO DA TELA */
+  background-image: url('image_4937c6a7.jpg');
+  background-size: cover;
+  background-position: center 60%;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-color: #e8e6e6;
+}
+
+/* TÍTULO BOX FRIENDS */
+.topo-titulo {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.topo-titulo h1 {
+  font-size: 38px;
+  letter-spacing: 3px;
+  color: #ffffff;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: inline-block;
+  padding: 6px 20px;
+  border: 2px solid #ffffff;
+}
+
+/* PAINEL SUPERIOR COM 3 COLUNAS */
+.painel-superior {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  max-width: 1150px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* COLUNA ESQUERDA: FOTO E NOME */
+.coluna-esquerda {
+  width: 170px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.caixa-foto {
+  width: 100%;
+  height: 120px;
+  border: 2px solid #ffffff;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 13px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.caixa-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.caixa-nome {
+  border: 2px solid #ffffff;
+  background-color: rgba(0, 0, 0, 0.85);
+  padding: 8px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* COLUNA CENTRO: FEED, CADASTRO E CHAT */
+.coluna-centro {
+  flex: 1;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.caixa-feed {
+  border: 2px solid #ffffff;
+  background-color: rgba(0, 0, 0, 0.85);
+}
+
+.feed-cabecalho {
+  padding: 10px;
+  cursor: pointer;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.feed-corpo {
+  padding: 10px;
+  border-top: 1px solid #ffffff;
+}
+
+.feed-input {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.feed-input input {
+  flex: 1;
+  padding: 6px;
+  background: #111111;
+  border: 1px solid #ffffff;
+  color: #ffffff;
+}
+
+.feed-input button {
+  padding: 6px 12px;
+  background: #000000;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  cursor: pointer;
+}
+
+#listaFeed {
+  max-height: 85px;
+  overflow-y: auto;
+  font-size: 13px;
+}
+
+.post-item {
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* TELA DE CADASTRO E CHAT WHATSAPP */
+.caixa-chat {
+  border: 2px solid #ffffff;
+  background-color: rgba(0, 0, 0, 0.92);
+  padding: 10px;
+}
+
+.chat-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  font-weight: bold;
+  border-bottom: 1px solid #ffffff;
+}
+
+.whatsapp-topo {
+  background-color: #075e54;
+  padding: 8px;
+  margin: -10px -10px 8px -10px;
+  border-bottom: none;
+}
+
+.btn-fechar {
+  background: transparent;
+  border: 1px solid #ffffff;
+  color: #ffffff;
+  padding: 2px 7px;
+  cursor: pointer;
+}
+
+.aviso-cadastro {
+  font-size: 12px;
+  margin-bottom: 8px;
+  color: #dddddd;
+}
+
+.form-cadastro {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-cadastro input {
+  padding: 7px;
+  background: #111111;
+  border: 1px solid #ffffff;
+  color: #ffffff;
+}
+
+.btn-cadastrar {
+  padding: 8px;
+  background: #25d366;
+  color: #000000;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+
+.whatsapp-fundo {
+  background-color: #0b141a;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.chat-mensagens {
+  height: 130px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.msg-recebida {
+  background: #202c33;
+  color: #ffffff;
+  padding: 6px 10px;
+  border-radius: 8px 8px 8px 0;
+  align-self: flex-start;
+  max-width: 80%;
+}
+
+.msg-enviada {
+  background: #005c4b;
+  color: #ffffff;
+  padding: 6px 10px;
+  border-radius: 8px 8px 0 8px;
+  align-self: flex-end;
+  max-width: 80%;
+}
+
+.chat-envio {
+  display: flex;
+  gap: 6px;
+}
+
+.chat-envio input {
+  flex: 1;
+  padding: 7px;
+  border-radius: 15px;
+  background: #202c33;
+  border: none;
+  color: #ffffff;
+}
+
+.chat-envio button {
+  padding: 7px 14px;
+  border-radius: 50%;
+  background: #00a884;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* COLUNA DIREITA: YOUTUBE */
+.coluna-direita {
+  width: 240px;
+}
+
+.caixa-musica {
+  border: 2px solid #ffffff;
+  background-color: rgba(0, 0, 0, 0.85);
+  padding: 10px;
+  text-align: center;
+}
+
+.titulo-musica {
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.youtube-input {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.youtube-input input {
+  flex: 1;
+  width: 100%;
+  padding: 5px;
+  font-size: 11px;
+  background: #111111;
+  border: 1px solid #ffffff;
+  color: #ffffff;
+}
+
+.youtube-input button {
+  padding: 5px 8px;
+  font-size: 11px;
+  background: #ff0000;
+  color: #ffffff;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.video-box {
+  border: 1px solid #ffffff;
+  background: #000000;
+}
+
+/* ESPAÇO LIVRE GARANTIDO NO MEIO PARA O CUBO INTEIRO */
+.espaco-fundo-livre {
+  flex: 1;
+  min-height: 200px;
+}
+
+/* RODAPÉ */
+.rodape-tags {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+  margin-top:30px;
+}
+
+.tag-btn {
+  padding: 10px 22px;
+  font-size: 16px;
+  font-weight: bold;
+  border: 2px solid #ffffff;
+  background-color: rgba(0, 0, 0, 0.88);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.tag-namoro:hover {
+  background-color: #075e54;
+}
+
+.ou-texto {
+  font-weight: bold;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 4px 10px;
+  border: 1px solid #ffffff;
+}
